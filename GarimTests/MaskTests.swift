@@ -590,3 +590,15 @@ final class BatchEditingTests: XCTestCase {
         #endif
     }
 }
+
+final class EditLayoutTests: XCTestCase {
+    /// An unfolded inner screen with a half-folded crease: wide and regular.
+    private let unfolded = CGSize(width: 900, height: 700)
+
+    func testAccessibilityTextKeepsOneColumnEvenWithAnActiveFold() {
+        XCTAssertEqual(EditLayout.choose(activeDivision: true, accessibilityText: true,
+                                         size: unfolded, regularWidth: true), .scroll)
+        XCTAssertEqual(EditLayout.choose(activeDivision: true, accessibilityText: false,
+                                         size: unfolded, regularWidth: true), .split)
+    }
+}

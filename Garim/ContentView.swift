@@ -2,6 +2,32 @@ import PhotosUI
 import SwiftUI
 import UIKit
 
+/// How the editing screen splits the photo and the tools for the space it was given.
+enum EditLayout: Equatable {
+    /// Photo and tools on either side of an active fold (`ArrangementView`).
+    case split
+    /// Photo with the tools in a column beside it.
+    case columns
+    /// One scrolling column: photo, tool bar, then tool content.
+    case scroll
+    /// Photo above a fixed-height tool panel.
+    case stacked
+
+    static func usesColumns(_ size: CGSize, regularWidth: Bool, accessibilityText: Bool) -> Bool {
+        size.width >= 620 && (regularWidth || size.width > size.height) && !accessibilityText
+    }
+
+    static func choose(activeDivision: Bool, accessibilityText: Bool,
+                       size: CGSize, regularWidth: Bool) -> EditLayout {
+        // Accessibility text needs the full width, so it keeps one scrolling column even across a fold.
+        if accessibilityText { return .scroll }
+        if activeDivision { return .split }
+        if usesColumns(size, regularWidth: regularWidth, accessibilityText: accessibilityText) { return .columns }
+        if accessibilityText || size.height < 460 { return .scroll }
+        return .stacked
+    }
+}
+
 struct ContentView: View {
     @StateObject private var editor = Editor()
     @State private var selections: [PhotosPickerItem] = []
@@ -77,7 +103,17 @@ struct ContentView: View {
     }
 
     private func usesColumns(_ size: CGSize) -> Bool {
-        size.width >= 620 && (widthClass == .regular || size.width > size.height) && !typeSize.isAccessibilitySize
+        EditLayout.usesColumns(size, regularWidth: widthClass == .regular,
+                               accessibilityText: typeSize.isAccessibilitySize)
+    }
+
+    private func layout(in window: GeometryProxy) -> EditLayout {
+        var activeDivision = false
+        if #available(iOS 27.1, *) {
+            activeDivision = window.reservedRegions(kind: .division).contains(where: \.isActive)
+        }
+        return EditLayout.choose(activeDivision: activeDivision, accessibilityText: typeSize.isAccessibilitySize,
+                                 size: window.size, regularWidth: widthClass == .regular)
     }
 
     private var pickerLimit: Int {
@@ -102,30 +138,34 @@ struct ContentView: View {
                 editorHeader
                 if cleanPreview {
                     stage
-                } else if #available(iOS 27.1, *),
-                          window.reservedRegions(kind: .division).contains(where: \.isActive) {
-                    ArrangementView {
-                        stage
-                    } secondary: {
-                        controls(page)
-                    }
-                    .arrangementViewStyle(.split)
-                } else if usesColumns(window.size) {
-                    HStack(spacing: 0) {
-                        stage
-                        controls(page).frame(width: min(340, window.size.width * 0.40))
-                    }
-                } else if typeSize.isAccessibilitySize || window.size.height < 460 {
-                    ScrollView {
-                        VStack(spacing: 0) {
-                            stage.frame(height: max(230, window.size.height * 0.45))
-                            toolBar
-                            toolContent(page)
-                        }
-                    }
                 } else {
-                    stage
-                    controls(page).frame(height: min(300, window.size.height * 0.40))
+                    switch layout(in: window) {
+                    case .split:
+                        if #available(iOS 27.1, *) {
+                            ArrangementView {
+                                stage
+                            } secondary: {
+                                controls(page)
+                            }
+                            .arrangementViewStyle(.split)
+                        }
+                    case .columns:
+                        HStack(spacing: 0) {
+                            stage
+                            controls(page).frame(width: min(340, window.size.width * 0.40))
+                        }
+                    case .scroll:
+                        ScrollView {
+                            VStack(spacing: 0) {
+                                stage.frame(height: max(230, window.size.height * 0.45))
+                                toolBar
+                                toolContent(page)
+                            }
+                        }
+                    case .stacked:
+                        stage
+                        controls(page).frame(height: min(300, window.size.height * 0.40))
+                    }
                 }
             }
         }
