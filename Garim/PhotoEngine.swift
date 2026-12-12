@@ -250,6 +250,10 @@ actor PhotoEngine {
     private func detectFaces(in image: CGImage) throws -> [CGRect] {
         try autoreleasepool {
             let request = VNDetectFaceRectanglesRequest()
+            #if targetEnvironment(simulator)
+            // Simulator Vision can fail to create its default face detector.
+            request.usesCPUOnly = true
+            #endif
             try VNImageRequestHandler(cgImage: image, orientation: .up, options: [:]).perform([request])
             return (request.results ?? []).map(\.boundingBox)
         }

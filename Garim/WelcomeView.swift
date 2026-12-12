@@ -1,10 +1,16 @@
 import SwiftUI
 
-/// Cropped from the Library of Congress negative fsa.8b27245.
+/// Group portrait: Pexels photo 7551617.
 enum FieldStudy {
     static let data = NSDataAsset(name: "FieldStudy")?.data
     static let image = data.flatMap { UIImage(data: $0) }
-    static let plate = CGRect(x: 0.635, y: 0.69, width: 0.09, height: 0.07)
+    static let preview = Task<UIImage?, Never> {
+        guard let data else { return nil }
+        let engine = PhotoEngine()
+        guard let photo = try? await engine.open(data), !photo.page.faces.isEmpty,
+              let result = try? await engine.render(photo.source, plan: photo.page.plan(MaskStyle())) else { return nil }
+        return UIImage(cgImage: result.image)
+    }
 }
 
 struct WelcomeView: View {
@@ -13,6 +19,7 @@ struct WelcomeView: View {
     let choosePhoto: () -> Void
     let openSample: () -> Void
     @State private var masked = true
+    @State private var preview: UIImage?
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize = 68
 
     var body: some View {
@@ -49,24 +56,18 @@ struct WelcomeView: View {
         VStack(alignment: .leading, spacing: 10) {
             if let image = FieldStudy.image {
                 Button { masked.toggle() } label: {
-                    Image(uiImage: image).resizable().aspectRatio(contentMode: .fit)
-                        .overlay {
-                            GeometryReader { proxy in
-                                if masked {
-                                    let plate = FieldStudy.plate
-                                    Rectangle().fill(.black)
-                                        .frame(width: proxy.size.width * plate.width, height: proxy.size.height * plate.height)
-                                        .position(x: proxy.size.width * plate.midX, y: proxy.size.height * plate.midY)
-                                }
-                            }
-                        }
+                    Image(uiImage: masked ? (preview ?? image) : image)
+                        .resizable().aspectRatio(contentMode: .fit)
+                        .blur(radius: masked && preview == nil ? 20 : 0)
+                        .clipped()
                 }
+                .task { preview = await FieldStudy.preview.value }
                 .buttonStyle(.plain)
-                .accessibilityLabel("예시 번호판 가림 전환")
+                .accessibilityLabel("예시 사진 얼굴 가림 전환")
                 .accessibilityValue(masked ? "가림" : "원본")
             }
             HStack {
-                Text("도로시아 랭, 캘리포니아").font(.caption).foregroundStyle(Palette.secondary)
+                Text("단체 사진 · 얼굴 자동 감지").font(.caption).foregroundStyle(Palette.secondary)
                 Spacer()
                 Button { masked.toggle() } label: {
                     Label(masked ? "원본 보기" : "가림 보기", systemImage: masked ? "eye" : "eye.slash")
@@ -79,7 +80,7 @@ struct WelcomeView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("내 사진 편집").font(.title2.bold())
-            Text("얼굴이나 원하는 부분을 가립니다.\n한 번에 사진 \(limit)장까지 선택하세요.")
+            Text("얼굴을 자동으로 찾아 모자이크해요.\n한 번에 사진 \(limit)장까지 선택하세요.")
                 .font(.subheadline).foregroundStyle(Palette.secondary).fixedSize(horizontal: false, vertical: true)
             Button(action: choosePhoto) {
                 PrimaryLabel(title: "사진 선택하기", symbol: "photo.on.rectangle")
