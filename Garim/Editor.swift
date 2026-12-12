@@ -172,7 +172,6 @@ final class Editor: ObservableObject {
         guard !busy, pages.isEmpty, let data = FieldStudy.data else { return }
         style = MaskStyle()
         await load([data], replacing: true) { $0 }
-        addArea(MaskRegion(box: FieldStudy.plate, manual: true))
     }
 
     func select(_ id: UUID) {

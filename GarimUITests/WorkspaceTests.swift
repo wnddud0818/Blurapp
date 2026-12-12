@@ -30,6 +30,16 @@ final class WorkspaceTests: XCTestCase {
             .press(forDuration: 0.2, thenDragTo: element.coordinate(withNormalizedOffset: end))
     }
 
+    func testSampleFaceSelection() {
+        XCUIDevice.shared.orientation = .portrait
+        openSample()
+        let face = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "얼굴 1")).firstMatch
+        XCTAssertTrue(face.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["가린 영역 3개"].exists)
+        face.tap()
+        XCTAssertTrue(app.staticTexts["가린 영역 2개"].waitForExistence(timeout: 4))
+    }
+
     func testEditPreviewRotateAndReturnToWork() {
         app.buttons["원본 보기"].tap()
         XCTAssertTrue(app.buttons["가림 보기"].exists)

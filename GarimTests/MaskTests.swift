@@ -490,6 +490,18 @@ final class MaskTests: XCTestCase {
 
 @MainActor
 final class BatchEditingTests: XCTestCase {
+    func testSampleUsesOnlyAutomaticFaceRegions() async throws {
+        let editor = Editor()
+        await editor.openSample()
+        let page = try XCTUnwrap(editor.current)
+        XCTAssertGreaterThanOrEqual(page.faces.count, 2)
+        XCTAssertEqual(page.regions.count, page.faces.count)
+        XCTAssertTrue(page.regions.allSatisfy { !$0.manual && $0.active })
+        let face = try XCTUnwrap(page.regions.first)
+        editor.toggleArea(face.id)
+        XCTAssertEqual(editor.activeCount, page.faces.count - 1)
+    }
+
     private func settle(_ editor: Editor) async throws {
         let deadline = Date().addingTimeInterval(12)
         while editor.rendering && Date() < deadline {
@@ -531,7 +543,7 @@ final class BatchEditingTests: XCTestCase {
         let photo = try XCTUnwrap(FieldStudy.data)
         await editor.load([photo], replacing: true) { $0 }
         let page = try XCTUnwrap(editor.current)
-        let drawn = MaskRegion(box: FieldStudy.plate, manual: true)
+        let drawn = MaskRegion(box: CGRect(x: 0.6, y: 0.7, width: 0.1, height: 0.1), manual: true)
         editor.addArea(drawn)
         XCTAssertEqual(editor.editableAreas.last, drawn)
 
@@ -573,7 +585,7 @@ final class BatchEditingTests: XCTestCase {
         await editor.load([photo, photo], replacing: true) { $0 }
         for id in editor.pages.map(\.id) {
             editor.select(id)
-            editor.addArea(MaskRegion(box: FieldStudy.plate, manual: true))
+            editor.addArea(MaskRegion(box: CGRect(x: 0.6, y: 0.7, width: 0.1, height: 0.1), manual: true))
         }
         try await settle(editor)
         XCTAssertEqual(editor.unsavedCount, 2)
