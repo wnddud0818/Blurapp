@@ -1,18 +1,15 @@
 name: Release IPA
 
-# GitHub의 macOS 러너에서 서명하지 않은 IPA를 빌드해 GitHub 릴리즈에 올립니다.
-# - Actions → Release IPA → Run workflow: 태그(예: v1.3.0)를 넣습니다. 태그가 있으면 그 커밋을,
+# 로컬 빌드가 기본입니다. 이 워크플로는 Actions에서 수동 실행할 때만 IPA를 빌드해 올립니다.
+# - Actions → Release IPA → Run workflow: 태그(예: ios-v1.4.2-build8)를 넣습니다. 태그가 있으면 그 커밋을,
 #   없으면 고른 브랜치의 커밋을 빌드하고, 빌드가 성공한 뒤에 태그와 릴리즈를 만들어 IPA를 붙입니다.
-#   릴리즈가 이미 있으면 IPA만 올리거나 바꿉니다.
-# - GitHub에서 릴리즈를 게시하면 그 태그를 빌드해 IPA를 붙입니다. IPA가 이미 있으면 러너 없이 건너뜁니다.
+#   릴리즈가 이미 있으면 없는 이름의 IPA만 추가합니다. 기존 파일은 덮어쓰지 않습니다.
 # - 새 릴리즈의 노트는 notes 입력, .github/release-notes/<태그>.md, 커밋 목록 자동 생성 순으로 정합니다.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: "릴리즈 태그 (예: v1.3.0)"
+        description: "릴리즈 태그 (예: ios-v1.4.2-build8, 기존 형식: v1.4.2)"
         required: true
         type: string
       notes:
@@ -29,18 +26,15 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-ipa-${{ github.event.release.tag_name || inputs.tag }}
+  group: release-ipa-${{ inputs.tag }}
   cancel-in-progress: false
 
 jobs:
   ipa:
-    if: >-
-      github.event_name != 'release' ||
-      !contains(github.event.release.assets.*.name, format('Garim-{0}-unsigned.ipa', github.event.release.tag_name))
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 40
     env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      TAG: ${{ inputs.tag }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -49,14 +43,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! [[ "$TAG" =~ ^v[0-9][0-9A-Za-z._-]*$ ]]; then
-            echo "::error::태그는 v와 숫자로 시작해야 해요 (예: v1.3.0): $TAG"
+          VERSION_PATTERN='[0-9]+(\.[0-9]+){2}'
+          BUILD_PATTERN='[1-9][0-9]*'
+          if ! [[ "$TAG" =~ ^ios-v${VERSION_PATTERN}-build${BUILD_PATTERN}$ || "$TAG" =~ ^v[0-9][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::태그 형식을 확인해 주세요 (예: ios-v1.4.2-build8 또는 v1.4.2): $TAG"
             exit 1
           fi
           if gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
-            # 이미 있는 태그(게시된 릴리즈는 항상 해당)는 그 커밋을 빌드합니다.
+            # 이미 있는 태그는 그 커밋을 빌드합니다.
             echo "ref=refs/tags/$TAG" >> "$GITHUB_OUTPUT"
           else
+            if [[ "$TAG" != ios-v* || "$GITHUB_REF" != refs/heads/main ]]; then
+              echo "::error::New releases require the numbered iOS tag and main; legacy tags can only be rebuilt."
+              exit 1
+            fi
             # 새 태그는 빌드가 성공한 뒤 바로 이 커밋에 만듭니다.
             echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           fi
@@ -110,8 +110,13 @@ jobs:
           test "$(plutil -extract CFBundleSupportedPlatforms.0 raw "$APP/Info.plist")" = iPhoneOS
           VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP/Info.plist")"
           BUILD="$(plutil -extract CFBundleVersion raw "$APP/Info.plist")"
-          if [ "${TAG#v}" != "$VERSION" ]; then
-            echo "::warning::태그 $TAG 와 앱 버전 $VERSION 이 달라요. Xcode 프로젝트의 MARKETING_VERSION을 확인해 주세요."
+          if [[ "$TAG" == ios-v* ]]; then
+            if [ "$TAG" != "ios-v${VERSION}-build${BUILD}" ]; then
+              echo "::error::태그 $TAG 와 앱 버전·빌드 ios-v${VERSION}-build${BUILD} 가 달라요."
+              exit 1
+            fi
+          elif [ "${TAG#v}" != "$VERSION" ]; then
+            echo "::warning::기존 형식의 태그 $TAG 와 앱 버전 $VERSION 이 달라요."
           fi
           XCODE="$(xcodebuild -version | head -n 1)"
           SDK="$(xcrun --sdk iphoneos --show-sdk-version)"
@@ -140,7 +145,7 @@ jobs:
               # 태그가 아직 없는 초안 릴리즈: 빌드한 커밋에 태그를 고정합니다.
               gh release edit "$TAG" --target "$SHA"
             fi
-            gh release upload "$TAG" "$IPA" --clobber
+            gh release upload "$TAG" "$IPA"
           else
             if [ -z "$NOTES" ] && [ -f ".github/release-notes/$TAG.md" ]; then
               NOTES="$(cat ".github/release-notes/$TAG.md")"
