@@ -4,6 +4,26 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		CC0000000000000000000000 = { isa = PBXFileReference; path = ClipApp.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		CC0000000000000000000001 = { isa = PBXFileReference; path = Info.plist; lastKnownFileType = text.plist.xml; sourceTree = "<group>"; };
+		CC0000000000000000000002 = { isa = PBXFileReference; path = Clip.entitlements; lastKnownFileType = text.plist.entitlements; sourceTree = "<group>"; };
+		CC0000000000000000000003 = { isa = PBXFileReference; path = Parent.entitlements; lastKnownFileType = text.plist.entitlements; sourceTree = "<group>"; };
+		CC0000000000000000000004 = { isa = PBXGroup; path = Clip; children = (CC0000000000000000000000, CC0000000000000000000001, CC0000000000000000000002, CC0000000000000000000003); sourceTree = "<group>"; };
+		CC0000000000000000000005 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = GarimClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0000000000000000000006 = { isa = PBXBuildFile; fileRef = CC0000000000000000000000; };
+		CC0000000000000000000007 = { isa = PBXBuildFile; fileRef = AD100DAD42B4C42891F6122B; };
+		CC0000000000000000000008 = { isa = PBXBuildFile; fileRef = CC0000000000000000000005; settings = { ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CC0000000000000000000014 = { isa = PBXBuildFile; fileRef = 020CE4AFB442B59A61619FD0; };
+		CC0000000000000000000015 = { isa = PBXBuildFile; fileRef = 3A6C1E52B7D04F19A2C8E101; };
+		CC0000000000000000000016 = { isa = PBXBuildFile; fileRef = 3A6C1E52B7D04F19A2C8E103; };
+		CC0000000000000000000009 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000006, CC0000000000000000000014, CC0000000000000000000015, CC0000000000000000000016, ); };
+		CC000000000000000000000A = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000007, ); };
+		CC000000000000000000000B = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000008, ); dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips"; dstSubfolderSpec = 16; name = "Embed App Clips"; };
+		CC000000000000000000000C = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
+		CC000000000000000000000D = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
+		CC000000000000000000000E = { isa = XCConfigurationList; buildConfigurations = (CC000000000000000000000C, CC000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CC000000000000000000000F = { isa = PBXNativeTarget; buildConfigurationList = CC000000000000000000000E; buildPhases = (CC0000000000000000000009, CC000000000000000000000A); buildRules = (); dependencies = (); name = GarimClip; productName = GarimClip; productReference = CC0000000000000000000005; productType = "com.apple.product-type.application.on-demand-install-capable"; };
+		CC0000000000000000000010 = { isa = PBXTargetDependency; target = CC000000000000000000000F; };
 		E1260B7E320C4B172F56DE01 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -146,7 +166,7 @@
 		};
 		0E534C008DF5F8647F75F1DD = {
 			isa = PBXGroup;
-			children = (
+			children = (CC0000000000000000000005,
 				59774C4F620BF8A0D1CE7D71,
 				D9C43F1972B1F9B7E61C71EE,
 				84524F5253594C70AF22D9CB,
@@ -156,7 +176,7 @@
 		};
 		69EB71112D17C33B0E4F6984 = {
 			isa = PBXGroup;
-			children = (
+			children = (CC0000000000000000000004,
 				8499EB2B512BB071AE91C4D0,
 				7B60ECE162925F88107B6559,
 				26FE8C5A4B894464A28C661C,
@@ -220,6 +240,7 @@
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile;
+				CODE_SIGN_ENTITLEMENTS = Clip/Parent.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "모자이크";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
@@ -246,6 +267,7 @@
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile;
+				CODE_SIGN_ENTITLEMENTS = Clip/Parent.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "모자이크";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
@@ -459,9 +481,10 @@
 				445BD7AF1F03505D272E9D8B,
 				4EBDF473FF561EFB185E9E51,
 				8E15A389A4698D163C777C4F,
+				CC000000000000000000000B,
 			);
 			buildRules = ();
-			dependencies = ();
+			dependencies = (CC0000000000000000000010, );
 			name = Garim;
 			productName = Garim;
 			productReference = 59774C4F620BF8A0D1CE7D71;
@@ -601,7 +624,7 @@
 			productRefGroup = 0E534C008DF5F8647F75F1DD;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (
+			targets = (CC000000000000000000000F,
 				A637FE7939C817619B269742,
 				2F0324083D2ABFF081DCA343,
 				781FD5DCA9D74444B520A60A,
