@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.developer.parent-application-identifiers</key>
 	<array>
-		<string>$(AppIdentifierPrefix)app.garim.mobile</string>
+		<string>$(AppIdentifierPrefix)com.wnddud0818.BlurApp</string>
 	</array>
 </dict>
 </plist>

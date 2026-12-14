@@ -19,8 +19,8 @@
 		CC0000000000000000000009 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000006, CC0000000000000000000014, CC0000000000000000000015, CC0000000000000000000016, ); };
 		CC000000000000000000000A = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000007, ); };
 		CC000000000000000000000B = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (CC0000000000000000000008, ); dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips"; dstSubfolderSpec = 16; name = "Embed App Clips"; };
-		CC000000000000000000000C = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
-		CC000000000000000000000D = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
+		CC000000000000000000000C = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
+		CC000000000000000000000D = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.Clip; CURRENT_PROJECT_VERSION = 10; MARKETING_VERSION = 1.4.4; CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements; INFOPLIST_FILE = Clip/Info.plist; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; }; };
 		CC000000000000000000000E = { isa = XCConfigurationList; buildConfigurations = (CC000000000000000000000C, CC000000000000000000000D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		CC000000000000000000000F = { isa = PBXNativeTarget; buildConfigurationList = CC000000000000000000000E; buildPhases = (CC0000000000000000000009, CC000000000000000000000A); buildRules = (); dependencies = (); name = GarimClip; productName = GarimClip; productReference = CC0000000000000000000005; productType = "com.apple.product-type.application.on-demand-install-capable"; };
 		CC0000000000000000000010 = { isa = PBXTargetDependency; target = CC000000000000000000000F; };
@@ -239,7 +239,8 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp;
 				CODE_SIGN_ENTITLEMENTS = Clip/Parent.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "모자이크";
@@ -266,7 +267,8 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp;
 				CODE_SIGN_ENTITLEMENTS = Clip/Parent.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "모자이크";
@@ -302,7 +304,7 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.tests;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Garim.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Garim";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -324,7 +326,7 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.uitests;
 				TEST_TARGET_NAME = Garim;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -345,7 +347,7 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.tests;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Garim.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Garim";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -367,7 +369,7 @@
 				CURRENT_PROJECT_VERSION = 10;
 				MARKETING_VERSION = 1.4.4;
 				SUPPORTS_MACCATALYST = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = app.garim.mobile.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wnddud0818.BlurApp.uitests;
 				TEST_TARGET_NAME = Garim;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -10,6 +10,6 @@ Xcode에서 `GarimClip` 스킴을 선택해 실행합니다. 본앱 `Garim` 빌�
 
 ## 공개 전
 
-- 본앱 `app.garim.mobile` 및 하위 `app.garim.mobile.Clip`을 동일 팀에 등록하고 두 타깃의 서명과 프로비저닝을 확인합니다. ID 변경 시 양쪽 `.entitlements`의 대응 ID도 함께 바꾸세요. 버전·빌드 번호를 맞춥니다.
+- 본앱 `com.wnddud0818.BlurApp` 및 하위 `com.wnddud0818.BlurApp.Clip`을 동일 팀에 등록하고 두 타깃의 서명과 프로비저닝을 확인합니다. ID 변경 시 양쪽 `.entitlements`의 대응 ID도 함께 바꾸세요. 버전·빌드 번호를 맞춥니다.
 - 본앱과 함께 아카이브해 서명된 권한 및 용량을 확인합니다. App Store Connect에서 기본 앱 클립 경험(카드, 동작, 심사 정보)을 구성하고 Apple 제공 링크로 확인합니다. 별도 도메인 QR을 쓰려면 두 타깃의 Associated Domains와 서버 AASA의 appclips 항목, 고급 경험 URL을 구성합니다.
 - 설치 전·후 링크 실행, 시스템 사진 선택기, 실제 공유 대상에서 결과 열기, 취소·재시도를 실기기에서 검증하세요. 시뮬레이터 직접 실행은 배포 링크 검증이 아닙니다.

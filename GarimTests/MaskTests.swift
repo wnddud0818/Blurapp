@@ -237,7 +237,81 @@ final class MaskTests: XCTestCase {
         let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(exported, 0, nil))
         XCTAssertEqual(image.width, 5376)
         XCTAssertEqual(image.height, 96)
-        XCTAssertNil(CGImageSourceCreateThumbnailAtIndex(exported, 0, nil))
+        XCTAssertNil(try embeddedThumbnail(in: jpeg))
+        let primary = CIImage(cgImage: image)
+        let covered = CGRect(x: 64, y: 48, width: 128, height: 1)
+        XCTAssertLessThan(variation(pixels(primary, in: covered)), 128)
+        if let fallback = CGImageSourceCreateThumbnailAtIndex(exported, 0, nil) {
+            XCTAssertEqual(fallback.width, image.width)
+            XCTAssertEqual(fallback.height, image.height)
+            // Normalize channel order and padding before comparing every decoded pixel.
+            func rgba(_ source: CGImage) -> [UInt8] {
+                var result = [UInt8](repeating: 0, count: image.width * image.height * 4)
+                result.withUnsafeMutableBytes { buffer in
+                    ci.render(CIImage(cgImage: source), toBitmap: buffer.baseAddress!, rowBytes: image.width * 4,
+                              bounds: primary.extent, format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
+                }
+                return result
+            }
+            XCTAssertTrue(rgba(fallback) == rgba(image), "Only the edited primary image may be returned")
+        }
+    }
+
+    func testDetectsEmbeddedJPEGThumbnail() throws {
+        let data = try stripedPhoto(width: 5376, height: 96, orientation: 1)
+        let source = try XCTUnwrap(CGImageSourceCreateWithData(data as CFData, nil))
+        let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        let output = NSMutableData()
+        let destination = try XCTUnwrap(CGImageDestinationCreateWithData(output, UTType.jpeg.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationEmbedThumbnail: true] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(destination))
+        XCTAssertEqual(try embeddedThumbnail(in: output as Data), "EXIF IFD1")
+    }
+
+    // ImageIO can return the primary image even when the JPEG contains no thumbnail.
+    // Inspect the encoder's APP segments instead. Fail closed on malformed headers.
+    private func embeddedThumbnail(in jpeg: Data) throws -> String? {
+        enum Invalid: Error { case header }
+        let bytes = Array(jpeg)
+        guard bytes.starts(with: [0xff, 0xd8]) else { throw Invalid.header }
+        var offset = 2
+        while offset + 4 <= bytes.count {
+            guard bytes[offset] == 0xff else { throw Invalid.header }
+            let marker = bytes[offset + 1]
+            if marker == 0xda { return nil } // Start of scan
+            let size = Int(bytes[offset + 2]) << 8 | Int(bytes[offset + 3])
+            let end = offset + 2 + size
+            guard size >= 2, end <= bytes.count else { throw Invalid.header }
+            let payload = bytes[(offset + 4)..<end]
+            if marker == 0xe0 {
+                if payload.starts(with: "JFXX\0".utf8) { return "JFXX" }
+                if payload.starts(with: "JFIF\0".utf8) {
+                    guard payload.count >= 14 else { throw Invalid.header }
+                    if payload.dropFirst(12).prefix(2).contains(where: { $0 != 0 }) { return "JFIF" }
+                }
+            }
+            if marker == 0xe1, payload.starts(with: "Exif\0\0".utf8) {
+                let tiff = Array(payload.dropFirst(6))
+                let little = tiff.starts(with: [0x49, 0x49])
+                guard little || tiff.starts(with: [0x4d, 0x4d]) else { throw Invalid.header }
+                func integer(_ start: Int, _ length: Int) throws -> Int {
+                    guard start + length <= tiff.count else { throw Invalid.header }
+                    var value = 0
+                    for i in 0..<length {
+                        let index = little ? length - 1 - i : i
+                        value = value << 8 | Int(tiff[start + index])
+                    }
+                    return value
+                }
+                guard try integer(2, 2) == 42 else { throw Invalid.header }
+                let ifd = try integer(4, 4)
+                let entries = try integer(ifd, 2)
+                // The pointer after IFD0's 12-byte entries links to the thumbnail directory.
+                if try integer(ifd + 2 + entries * 12, 4) != 0 { return "EXIF IFD1" }
+            }
+            offset = end
+        }
+        throw Invalid.header
     }
 
     func testEveryEffectChangesOnlyTheCoveredArea() async throws {
@@ -579,7 +653,7 @@ final class BatchEditingTests: XCTestCase {
         // The test must never write into a developer's personal photo library.
         #if targetEnvironment(simulator)
         try XCTSkipUnless(PHPhotoLibrary.authorizationStatus(for: .addOnly) == .authorized,
-                          "Grant photos-add to app.garim.mobile in the test simulator.")
+                          "Grant photos-add to com.wnddud0818.BlurApp in the test simulator.")
         let editor = Editor()
         let photo = try XCTUnwrap(FieldStudy.data)
         await editor.load([photo, photo], replacing: true) { $0 }
