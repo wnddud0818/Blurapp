@@ -3,7 +3,7 @@ import XCTest
 final class QuickClipTests: XCTestCase {
     @MainActor func testSharing() throws {
         continueAfterFailure = false
-        let clip = XCUIApplication(bundleIdentifier: "app.garim.mobile.Clip")
+        let clip = XCUIApplication(bundleIdentifier: "com.wnddud0818.BlurApp.Clip")
         clip.launchArguments = ["-clipSample"]
         clip.launch()
         let share = clip.buttons["clip.share"]
