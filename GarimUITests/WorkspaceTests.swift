@@ -121,12 +121,21 @@ final class WorkspaceTests: XCTestCase {
         let photo = openAreaEditor()
         let count = app.staticTexts["region-count"]
         let opened = try XCTUnwrap(Int(count.label.filter(\.isNumber)))
-        XCTAssertFalse(app.buttons["삭제"].exists, "nothing is selected yet")
+        // The footer reserves space for 삭제 even when it is transparent and disabled.
+        let delete = app.buttons["삭제"]
+        func assertNoSelection() {
+            XCTAssertFalse(delete.exists && delete.isHittable, "nothing is selected yet")
+            XCTAssertFalse(delete.exists && delete.isEnabled, "deletion must be disabled without a selection")
+        }
+        assertNoSelection()
         drag(photo, from: CGVector(dx: 0.46, dy: 0.04), to: CGVector(dx: 0.6, dy: 0.2))
         drag(photo, from: CGVector(dx: 0.76, dy: 0.04), to: CGVector(dx: 0.92, dy: 0.2))
         XCTAssertEqual(count.label, "영역 \(opened + 2)개")
-        app.buttons["삭제"].tap()
+        XCTAssertTrue(delete.isEnabled)
+        XCTAssertTrue(delete.isHittable)
+        delete.tap()
         XCTAssertEqual(count.label, "영역 \(opened + 1)개")
+        assertNoSelection()
         app.buttons["완료"].tap()
         XCTAssertTrue(app.staticTexts["가린 영역 \(before + 1)개"].waitForExistence(timeout: 10))
 
