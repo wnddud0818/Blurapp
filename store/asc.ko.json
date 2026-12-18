@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "project": "Blurapp",
+  "platform": "IOS",
+  "identity": {
+    "name": "모자이크 - 사진 얼굴 가리기",
+    "bundleId": "com.wnddud0818.BlurApp",
+    "sku": "BLURAPP-IOS-001",
+    "primaryLocale": "ko"
+  },
+  "snapshot": {
+    "appStoreVersion": "1.0",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "localMarketingVersion": "1.4.4",
+    "betaAppLocalizationCount": 0
+  },
+  "locale": "ko",
+  "draft": {
+    "primaryCategory": "PHOTO_AND_VIDEO",
+    "appInfoLocalization": {
+      "subtitle": "얼굴 자동 감지와 배경 블러",
+      "privacyPolicyUrl": "https://apps.wnddud.org/garim/privacy/"
+    },
+    "appStoreVersionLocalization": {
+      "description": "사진을 고르면 기기 안에서 얼굴을 찾아 가릴 영역을 표시합니다. 그대로 남길 얼굴을 누르거나, 자동으로 찾지 못한 부분을 직접 표시하세요.\n\n• 모자이크, 육각 모자이크, 크리스털, 블러, 검정 가림 중 선택\n• 사람이나 물체만 남기고 주변을 가리는 ‘골라서 남기기’\n• 최대 20장을 한 장씩 편집하고 ‘모두 저장’으로 새 JPEG 사본 만들기\n\n원본은 바뀌지 않습니다. 공유 전에 놓친 얼굴이나 글자가 없는지 확인하세요. 원본의 촬영 위치가 사본에 남을 수 있습니다.",
+      "promotionalText": "단체 사진에서 내 얼굴만 남기거나, 직접 표시한 부분만 가려 보세요. 여러 장을 편집한 뒤 한 번에 저장할 수 있습니다.",
+      "keywords": "얼굴인식,배경흐림,사진편집,개인정보,일괄저장,블러효과"
+    },
+    "betaAppLocalization": {
+      "description": "예시 사진에서 얼굴을 자동으로 찾고, 남길 얼굴과 가릴 영역을 직접 조정하는 사진 편집 앱입니다. 여러 사진의 편집 상태를 따로 유지한 뒤 함께 저장할 수 있습니다.",
+      "feedbackEmail": "support@wnddud.org"
+    },
+    "betaBuildLocalization": {
+      "whatsNew": "① 예시 사진으로 연습에서 얼굴 하나의 가림을 해제하세요. ② 사진 두 장을 선택해 서로 다른 효과를 적용하고 앞뒤로 이동하세요. ③ 모두 저장 후 원본과 사본을 비교하세요. 누락된 영역이나 효과가 다른 사진에 섞이는 경우를 알려 주세요."
+    },
+    "betaAppReviewDetail": {
+      "notes": "Tap 예시 사진으로 연습 to try face detection without granting library access. Tap a face to toggle masking. To test saving, select a photo and allow Add Photos. The edited JPEG is a separate copy and may retain GPS metadata. Face regions are processed on device, not used for identification."
+    },
+    "appStoreReviewDetail": {
+      "notes": "Tap 예시 사진으로 연습 to try face detection without granting library access. Tap a face to toggle masking. To test saving, select a photo and allow Add Photos. The edited JPEG is a separate copy and may retain GPS metadata. Face regions are processed on device, not used for identification."
+    },
+    "extras": {
+      "embeddedBundleId": "com.wnddud0818.BlurApp.Clip",
+      "subtitle": "사진 속 얼굴을 가려 보세요",
+      "action": "OPEN",
+      "headerImage": null,
+      "invocationUrl": null
+    }
+  },
+  "assets": {
+    "iphone": [
+      "store/ko-KR/iphone-6.9/01-Garim.jpg",
+      "store/ko-KR/iphone-6.9/02-Garim.jpg",
+      "store/ko-KR/iphone-6.9/03-Garim.jpg"
+    ],
+    "missing": [
+      "appClipHeader"
+    ]
+  },
+  "manualReview": {
+    "supportUrl": null,
+    "copyright": null,
+    "reviewContact": null,
+    "demoAccountRequired": null,
+    "price": null,
+    "territories": null,
+    "excludedTerritories": [],
+    "contentRights": null,
+    "ageRating": null,
+    "privacyAnswers": null,
+    "exportCompliance": null,
+    "build": null,
+    "specificChecks": "얼굴 위치·마스크는 기기 처리, 신원 대조 없음. 사진 추가 권한 및 사본 EXIF 유지. 예시 사진 Pexels 7551617의 앱 포함 및 광고 사용 권리 확인."
+  },
+  "instructions": "APP_STORE_CONNECT.md"
+}
