@@ -89,6 +89,8 @@ struct WelcomeView: View {
                 Text("예시 사진으로 연습").font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
+            Link("개인정보처리방침", destination: URL(string: "https://apps.wnddud.org/garim/privacy/")!)
+                .font(.footnote).frame(maxWidth: .infinity, minHeight: 44)
         }
     }
 }

@@ -372,6 +372,8 @@ struct ClipRootView: View {
                 .controlSize(.large)
                 .accessibilityIdentifier("clip.pick")
 
+                Link("개인정보처리방침", destination: URL(string: "https://apps.wnddud.org/garim/privacy/")!)
+                    .font(.footnote).frame(minHeight: 44)
                 Label("사진은 기기 안에서만 처리돼요. 업로드하거나 보관함에 저장하지 않아요.", systemImage: "lock.fill")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
