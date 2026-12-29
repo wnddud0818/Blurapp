@@ -1,1 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><title>지워지는 초상</title><defs><linearGradient id="bg" x2="0.35" y2="1"><stop stop-color="#ffe18b"/><stop offset="1" stop-color="#ffa252"/></linearGradient></defs><rect x="0" y="0" width="100" height="100" rx="0" fill="url(#bg)"/><path d="M48 15A24 24 0 0 0 34 58Q17 64 14 84H48Z" fill="#12151d"/><rect x="48" y="15" width="14.05" height="14.05" rx="1.6" fill="#383044"/><rect x="62" y="15" width="14.05" height="14.05" rx="1.6" fill="#78506b"/><rect x="48" y="29" width="14.05" height="14.05" rx="1.6" fill="#623a57"/><rect x="62" y="29" width="14.05" height="14.05" rx="1.6" fill="#df645d"/><rect x="76" y="29" width="14.05" height="14.05" rx="1.6" fill="#fff0c6"/><rect x="48" y="43" width="14.05" height="14.05" rx="1.6" fill="#9d4257"/><rect x="62" y="43" width="14.05" height="14.05" rx="1.6" fill="#ffefe1"/><rect x="48" y="57" width="14.05" height="14.05" rx="1.6" fill="#483042"/><rect x="62" y="57" width="14.05" height="14.05" rx="1.6" fill="#b6454d"/><rect x="76" y="57" width="14.05" height="14.05" rx="1.6" fill="#ff765c"/><rect x="48" y="71" width="14.05" height="14.05" rx="1.6" fill="#2a2335"/><rect x="62" y="71" width="14.05" height="14.05" rx="1.6" fill="#57304c"/><rect x="76" y="71" width="14.05" height="14.05" rx="1.6" fill="#c74045"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>모자이크 · 얼굴 자동 인식</title>
+  <defs>
+    <path id="face" d="M279 451C279 344 335 284 415 269C483 256 519 235 560 174C602 248 649 261 688 292C733 327 743 387 743 459C743 642 688 746 584 789C553 801 520 804 482 799C365 783 272 667 279 451Z"/>
+    <clipPath id="face-area"><use xlink:href="#face"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#7403E3"/>
+  <path fill="#070D41" d="M588 91C444 10 257 166 220 286C188 389 182 434 145 512C91 633 198 780 385 762H637C828 776 919 631 872 510C826 398 827 364 791 259C755 156 662 81 588 91Z"/>
+  <path fill="#FEFAF3" d="M57 1024C106 906 196 918 341 873H681C833 918 914 897 963 1024Z"/>
+  <path fill="#FD846F" d="M383 737C383 825 381 855 341 873C410 978 610 976 681 873C638 854 641 830 640 737Z"/>
+  <g fill="#FDA17B">
+    <path d="M295 582C237 600 191 498 217 454C235 422 268 427 284 457Z"/>
+    <path d="M727 581C784 604 829 481 799 448C785 430 758 428 737 463Z"/>
+  </g>
+  <use xlink:href="#face" fill="#FEA57C"/>
+  <g clip-path="url(#face-area)">
+    <rect x="276" y="270.5" width="85.5" height="77" fill="#fb8663"/>
+    <rect x="360.5" y="270.5" width="76.5" height="77" fill="#fdaa54"/>
+    <rect x="436" y="270.5" width="77" height="77" fill="#febc8b"/>
+    <rect x="512" y="270.5" width="77" height="77" fill="#fc9a77"/>
+    <rect x="588" y="270.5" width="75.5" height="77" fill="#ba3c29"/>
+    <rect x="662.5" y="270.5" width="83.5" height="77" fill="#f17051"/>
+    <rect x="276" y="346.5" width="85.5" height="81" fill="#fd932f"/>
+    <rect x="360.5" y="346.5" width="76.5" height="81" fill="#febb80"/>
+    <rect x="436" y="346.5" width="77" height="81" fill="#fd8d82"/>
+    <rect x="512" y="346.5" width="77" height="81" fill="#fb833e"/>
+    <rect x="588" y="346.5" width="75.5" height="81" fill="#ec674d"/>
+    <rect x="662.5" y="346.5" width="83.5" height="81" fill="#ba3d2a"/>
+    <rect x="276" y="426.5" width="85.5" height="81" fill="#6c2020"/>
+    <rect x="360.5" y="426.5" width="76.5" height="81" fill="#da563c"/>
+    <rect x="436" y="426.5" width="77" height="81" fill="#fb7a64"/>
+    <rect x="512" y="426.5" width="77" height="81" fill="#feb059"/>
+    <rect x="588" y="426.5" width="75.5" height="81" fill="#d8543b"/>
+    <rect x="662.5" y="426.5" width="83.5" height="81" fill="#6b1f1f"/>
+    <rect x="276" y="506.5" width="85.5" height="81.5" fill="#da573d"/>
+    <rect x="360.5" y="506.5" width="76.5" height="81.5" fill="#fd9e77"/>
+    <rect x="436" y="506.5" width="77" height="81.5" fill="#f17052"/>
+    <rect x="512" y="506.5" width="77" height="81.5" fill="#f85429"/>
+    <rect x="588" y="506.5" width="75.5" height="81.5" fill="#feaf58"/>
+    <rect x="662.5" y="506.5" width="83.5" height="81.5" fill="#fc7a63"/>
+    <rect x="276" y="587" width="85.5" height="81.5" fill="#fd954a"/>
+    <rect x="360.5" y="587" width="76.5" height="81.5" fill="#fd7a66"/>
+    <rect x="436" y="587" width="77" height="81.5" fill="#d74340"/>
+    <rect x="512" y="587" width="77" height="81.5" fill="#f4733e"/>
+    <rect x="588" y="587" width="75.5" height="81.5" fill="#fc8b41"/>
+    <rect x="662.5" y="587" width="83.5" height="81.5" fill="#c0402b"/>
+    <rect x="276" y="667.5" width="85.5" height="77" fill="#c34831"/>
+    <rect x="360.5" y="667.5" width="76.5" height="77" fill="#f7793c"/>
+    <rect x="436" y="667.5" width="77" height="77" fill="#feb584"/>
+    <rect x="512" y="667.5" width="77" height="77" fill="#d65136"/>
+    <rect x="588" y="667.5" width="75.5" height="77" fill="#b13726"/>
+    <rect x="662.5" y="667.5" width="83.5" height="77" fill="#f87c4f"/>
+    <rect x="276" y="743.5" width="85.5" height="60.5" fill="#c34831"/>
+    <rect x="360.5" y="743.5" width="76.5" height="60.5" fill="#ec683b"/>
+    <rect x="436" y="743.5" width="77" height="60.5" fill="#fda955"/>
+    <rect x="512" y="743.5" width="77" height="60.5" fill="#feb892"/>
+    <rect x="588" y="743.5" width="75.5" height="60.5" fill="#df5d40"/>
+    <rect x="662.5" y="743.5" width="83.5" height="60.5" fill="#f87c4f"/>
+  </g>
+  <g fill="#FEFEFE">
+    <path d="M114.5 284V108Q114.5 99 124 99H280Q289.5 99 289.5 108V131Q289.5 140 280 140H155.5V284Q155.5 293 146 293H124Q114.5 293 114.5 284Z"/>
+    <path d="M909.5 284V108Q909.5 99 900 99H744Q734.5 99 734.5 108V131Q734.5 140 744 140H868.5V284Q868.5 293 878 293H900Q909.5 293 909.5 284Z"/>
+    <path d="M114.5 680V838Q114.5 847 124 847H280Q289.5 847 289.5 838V815Q289.5 806 280 806H155.5V680Q155.5 671 146 671H124Q114.5 671 114.5 680Z"/>
+    <path d="M909.5 680V838Q909.5 847 900 847H744Q734.5 847 734.5 838V815Q734.5 806 744 806H868.5V680Q868.5 671 878 671H900Q909.5 671 909.5 680Z"/>
+  </g>
+</svg>
